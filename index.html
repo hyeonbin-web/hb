@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <!-- 스타일시트 링크 -->
+    <script src="script.js" defer></script> <!-- script.js 파일 연결 -->
+    <style>
+        .header {
+            width: 1920px;
+            height: 200px;
+            background: linear-gradient(black 55%, #ac2b28);
+        }
+
+        .nike_logo {
+            width: 160px;
+            height: 90px;
+            margin-top: 55px;
+            margin-left: 75px;
+            float: left;
+        }
+
+        .searchbar {
+            float: left;
+            margin-top: 65px;
+            margin-left: 100px;
+            position: relative;
+        }
+
+        .searchbar1 {
+            width: 765px;
+            height: 70px;
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 5px;
+            border: 3px solid #ae3333;
+        }
+
+        .searchbar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%); /* 세로 중앙 정렬 */
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .searchbar button img {
+            width: 45px;
+            height: 45px;
+        }
+
+        .textbox1 {
+            width: 470px;
+            height: 45px;
+            float: left;
+            margin-top: 77.5px;
+            margin-left: 177px;
+        }
+
+        .textbox1 {
+            font-family: 'Oswald';
+            font-size: 18pt;
+            text-align: center;
+            color: #fff;
+        }
+
+        .white-link {
+            color: white;  
+            text-decoration: none; 
+        }
+
+        /* 배너 스타일 */
+        .banner-container {
+            position: relative;
+            width: 100%;
+            height: 880px;
+            overflow: hidden;
+        }
+
+        .banner-images {
+            display: flex;
+            transition: transform 1s ease-in-out;
+        }
+
+        .banner-images img {
+            width: 1920px;
+            height: 880px;
+        }
+
+        /* 배너 네비게이션 버튼 */
+        .banner-nav {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .banner-nav-right {
+            right: 10px;
+            left: auto;
+        }
+
+        .emptyspace {
+            width: 1920px;
+            height: 200px;
+            background: linear-gradient(#ac2b28, black 55%);
+        }
+
+        .new {
+            width: 1920px;
+            height: 860px;
+        }
+
+        .emptyspace2 {
+            width: 1920px;
+            height: 300px;
+            background: linear-gradient(black 62%, #3c00ff);
+        }
+
+        /* 두 번째 배너 스타일 */
+        .second-banner-container {
+            position: relative;
+            width: 100%;
+            height: 920px;
+            overflow: hidden;
+        }
+
+        .second-banner-images {
+            display: flex;
+            transition: transform 1s ease-in-out;
+        }
+
+        .second-banner-images img {
+            width: 1920px;
+            height: 920px;
+        }
+
+        .emptyspace3 {
+            width: 1920px;
+            height: 300px;
+            background: linear-gradient( #3c00ff , black 38%);
+        }
+
+        .footer {
+            width: 1920px;
+            height: 930px;
+            background-color: black;
+        }
+
+        .swoosh1 {
+            width: 1920px;
+            height: 240px;
+        }
+
+        .swoosh {
+            margin-left: 863.5px;
+            margin-top: 119px;
+            float: left;
+        }
+
+        .textbox2 {
+            width: 470px;
+            height: 45px;
+            float: left;
+            margin-left: 725px;
+            margin-top: 70px;
+        }
+
+        .textbox2 {
+            font-family: 'Oswald';
+            font-size: 18pt;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* 드롭다운 메뉴 */
+        .dropdown-container {
+            display: flex;
+            justify-content: center;  /* 간격을 띄우기 위해 space-between 사용 */
+            gap: 200px;
+            margin-top: 200px; /* textbox2와 간격 50px */
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+            font-size: 30pt;  /* 폰트 크기 조정 */
+            font-family: '굴림';
+            color: white;
+            cursor: pointer;
+            text-align: center; /* 드롭다운 텍스트 가운데 정렬 */
+        }
+
+        .dropdown:hover .submenu {
+            display: block;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%); /* 서브메뉴를 정확하게 가운데 정렬 */
+            background-color: black;
+            min-width: 200px;
+            z-index: 1;
+            padding: 10px 0;  /* 서브메뉴의 padding 추가 */
+            white-space: nowrap;  /* 글자가 한 줄로 표시되도록 설정 */
+        }
+
+        .submenu a {
+            display: block;
+            padding: 10px 20px; /* 간격을 넓히기 위해 padding 수정 */
+            color: white;
+            text-decoration: none;
+            font-size: 17pt; /* 폰트 크기 20pt로 줄이기 */
+            font-family: '굴림';
+            text-align: center;
+        }
+
+        .submenu a:hover {
+            background-color: #8d1d1d;
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <div class="header">
+        <div><a href="#"><img class="nike_logo" src="image/나이키로고.png" alt="이미지 없음"></a></div>
+        <div class="searchbar">
+            <form action="https://search.naver.com/search.naver" method="get" autocomplete="off" target="_blank">
+                <input type="search" class="searchbar1" placeholder="search..." name="query" autocomplete="off">
+                <button type="submit">
+                    <img src="image/검색아이콘.png" alt="검색 아이콘">
+                </button>
+            </form>
+        </div>
+        <div class="textbox1">
+            <a href="https://www.nike.com/kr/retail" class="white-link" target="_blank">Find a store</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://www.nike.com/kr/help" class="white-link" target="_blank">Help</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://www.nike.com/kr/membership" class="white-link" target="_blank">Join us</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://accounts.nike.com/lookup?client_id=4fd2d5e7db76e0f85a6bb56721bd51df&redirect_uri=https://www.nike.com/auth/login&response_type=code&scope=openid%20nike.digital%20profile%20email%20phone%20flow%20country&state=00646181c1de43099584261b00d6211d&code_challenge=Ok7zaWkCGaHdC7fVvFpeSncjEqCC47UGCSJcR9Vxabs&code_challenge_method=S256" class="white-link" target="_blank">Sign in</a>
+        </div>
+    </div>
+
+    <!-- 배너 -->
+    <div class="banner-container">
+        <div class="banner-images">
+            <img src="image/배너(스캇).png" alt="배너1">
+            <img src="image/코르테즈 베너2.png" alt="배너2">
+            <img src="image/배너(just do it).png" alt="배너3">
+        </div>
+        <div class="banner-nav banner-nav-left" onclick="moveBanner(-1)">&#10094;</div>
+        <div class="banner-nav banner-nav-right" onclick="moveBanner(1)">&#10095;</div>
+    </div>
+
+    <div class="emptyspace"></div>
+
+    <div class="new">
+        <a href="https://www.nike.com/kr/w/new-releases-3n82y" target="_blank"></a>
+        <img src="image/NEWPRODUCT.png" alt="">
+    </div>
+
+    <div class="emptyspace2"></div>
+
+    <!-- 두 번째 배너 추가 -->
+    <div class="second-banner-container">
+        <div class="second-banner-images">
+            <img src="image/아웃핏 배너.png" alt="배너1">
+            <img src="image/아웃핏 배너2.png" alt="배너2">
+        </div>
+    </div>
+
+    <div class="emptyspace3"></div>
+
+    <div class="brandbanner">
+        <img src="image/배너(브랜드 패턴).png" alt="">
+    </div>
+
+    <div class="footer">
+        <div class="swoosh1"><img src="image/나이키로고스우시.png" alt="" class="swoosh"></div>
+        <div class="textbox2">
+            <a href="https://www.nike.com/kr/retail" class="white-link" target="_blank">Find a store</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://www.nike.com/kr/help" class="white-link" target="_blank">Help</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://www.nike.com/kr/membership" class="white-link" target="_blank">Join us</a>&nbsp;&nbsp;&nbsp;ㅣ&nbsp;&nbsp;&nbsp;<a href="https://accounts.nike.com/lookup?client_id=4fd2d5e7db76e0f85a6bb56721bd51df&redirect_uri=https://www.nike.com/auth/login&response_type=code&scope=openid%20nike.digital%20profile%20email%20phone%20flow%20country&state=00646181c1de43099584261b00d6211d&code_challenge=Ok7zaWkCGaHdC7fVvFpeSncjEqCC47UGCSJcR9Vxabs&code_challenge_method=S256" class="white-link" target="_blank">Sign in</a>
+        </div>
+
+        <!-- 드롭다운 메뉴 추가 -->
+        <div class="dropdown-container">
+            <div class="dropdown">
+                Featured
+                <div class="submenu">
+                    <a href="https://www.nike.com/w/air-force-1-shoes-5sj3yzy7ok?_gl=1*6cegs1*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Air Force 1</a>
+                    <a href="https://www.nike.com/w/jordan-1-shoes-4fokyzy7ok" target="_blank">Jordan 1</a>
+                    <a href="https://www.nike.com/w/metcon-training-gym-shoes-3yxqsz58jtozy7ok?_gl=1*nnmenz*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Metcon</a>
+                    <a href="https://www.nike.com/w/air-max-270-shoes-5ix6dzy7ok?_gl=1*nnmenz*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Air Max 270</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                Shoes
+                <div class="submenu">
+                    <a href="https://www.nike.com/w/shoes-y7ok" target="_blank">All Shoes</a>
+                    <a href="https://www.nike.com/w/jordan-shoes-37eefzy7ok?_gl=1*108svl3*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Jordan Shoes</a>
+                    <a href="https://www.nike.com/w/running-shoes-37v7jzy7ok?_gl=1*108svl3*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Running Shoes</a>
+                    <a href="https://www.nike.com/w/basketball-shoes-3glsmzy7ok?_gl=1*108svl3*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Basketball Shoes</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                Clothing
+                <div class="submenu">
+                    <a href="https://www.nike.com/w/clothing-6ymx6?_gl=1*1u5bcbo*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">All Clothing</a>
+                    <a href="https://www.nike.com/w/tops-t-shirts-9om13?_gl=1*1u5bcbo*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Tops & T-Shirts</a>
+                    <a href="https://www.nike.com/w/shorts-38fph?_gl=1*lf070t*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Shorts</a>
+                    <a href="https://www.nike.com/w/hoodies-pullovers-6rive?_gl=1*lf070t*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Hoodies & Pullovers</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                Kids
+                <div class="submenu">
+                    <a href="https://www.nike.com/w/baby-toddler-kids-shoes-2j488zv4dhzy7ok" target="_blank">Infant & Toddler Shoes</a>
+                    <a href="https://www.nike.com/w/kids-shoes-v4dhzy7ok?_gl=1*lf070t*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Kids Shoes</a>
+                    <a href="https://www.nike.com/w/kids-basketball-shoes-3glsmzv4dhzy7ok" target="_blank">Kids basketball Shoes</a>
+                    <a href="https://www.nike.com/w/kids-running-shoes-37v7jzv4dhzy7ok?_gl=1*16yh6tx*_up*MQ..*_gs*MQ..&gclid=EAIaIQobChMI6YSaqsi0igMV3i97Bx1akhUvEAAYASAAEgIauPD_BwE" target="_blank">Kids Running Shoes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="last"><img src="image/FOOTER.png" alt=""></div>
+</body>
+</html>
+
